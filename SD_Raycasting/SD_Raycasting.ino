@@ -112,11 +112,15 @@ class Player {
             rayDistance += 0.1;
           }
         }
-        int wallHeight = (int)(128.0 / rayDistance);
+        int wallHeight = min((int)(128.0 / rayDistance), 128);
         int wallTop = (128 - wallHeight) / 2;
-        int wallBottom = 128 - wallTop;
+        int wallBottom = wallTop + wallHeight;
         int wallColor = field.gfield[(int)rayX][(int)rayY] == 1 ? BLUE : GREEN;
+
+        // clear the area above and below the wall, otherwise higher walls from the last frame stay visible
+        display.writeFastVLine(x, 0, wallTop, BLACK);
         display.writeFastVLine(x, wallTop, wallHeight, wallColor);
+        display.writeFastVLine(x, wallBottom, 128 - wallBottom, BLACK);
       }
     }
 

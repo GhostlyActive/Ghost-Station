@@ -40,16 +40,7 @@ class Bird {
 
   private:
     int buttonPin;
-    const uint8_t shape[8] PROGMEM = {
-      B00011000,
-      B00111100,
-      B01111110,
-      B11111111,
-      B11111111,
-      B01111110,
-      B00111100,
-      B00011000
-    };
+    static const uint8_t shape[8];
     int gravity;
     float jumpSpeed;
 
@@ -59,6 +50,18 @@ class Bird {
     int previousY;
     const int size = 8;
 
+};
+
+// drawBitmap() reads the picture from flash, and only static data can be stored there
+const uint8_t Bird::shape[8] PROGMEM = {
+  B00011000,
+  B00111100,
+  B01111110,
+  B11111111,
+  B11111111,
+  B01111110,
+  B00111100,
+  B00011000
 };
 
 Bird::Bird() {
@@ -285,9 +288,6 @@ void setup() {
 
 
 void loop() {
-  // delete bird track
-  display.fillRect(bird.x, bird.previousY, bird.size, bird.size, BLACK);
-
   // update bird
   bird.update();
 
@@ -311,11 +311,11 @@ void loop() {
     
   }
 
-  // draw bird
-  bird.draw();
-
   // draw obstacles
   obstacle.draw();
+
+  // draw bird after the obstacles, because they clear the area around them
+  bird.draw();
 
   // small delay
   delay(20);
