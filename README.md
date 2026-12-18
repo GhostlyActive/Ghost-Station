@@ -69,7 +69,7 @@ After `Game Over!`, the reset button starts a new round. How a 3D view is made f
 
 Display and card module share D11 and D13, because both use the SPI bus. The button needs no resistor. VCC and GND depend on your modules, see their data sheets.
 
-The constants `SCLK_PIN` and `MOSI_PIN` at the beginning of the games have no effect. The display always uses D13 and D11, the SPI pins of the Arduino.
+The constants `SCLK_PIN` and `MOSI_PIN` at the beginning of the games have no effect. The display always uses D13 and D11, the SPI pins of the Arduino. The six `BUTTON_` constants in the raycaster are not used either, because it is controlled with the joystick.
 
 ### Installing the bootloader
 
@@ -87,16 +87,18 @@ After this, the console only gets its programs from the card and no longer over 
 ## Putting a game on a card
 
 1. Install the libraries *Adafruit SSD1351* and *Adafruit GFX* in the library manager of the Arduino IDE.
-2. Open the game, for example [`SD_FlappyBird.ino`](SD_FlappyBird/SD_FlappyBird.ino), and choose *Sketch > Export Compiled Binary*. This creates a file that ends in `.ino.hex`.
-3. Convert the file:
+2. Open the game, for example [`SD_FlappyBird.ino`](SD_FlappyBird/SD_FlappyBird.ino), and choose *Sketch > Export Compiled Binary*. This creates a file that ends in `.ino.hex`, in the folder `build` next to the game.
+3. Open a terminal in the folder with this file and convert it. The tool for this, `avr-objcopy`, comes with the Arduino IDE, but has to be called with its full path. On a Mac it is:
 
    ```bash
-   avr-objcopy -I ihex -O binary SD_FlappyBird.ino.hex FIRMWARE.BIN
+   ~/Library/Arduino15/packages/arduino/tools/avr-gcc/*/bin/avr-objcopy -I ihex -O binary SD_FlappyBird.ino.hex FIRMWARE.BIN
    ```
+
+   On Linux, the path begins with `~/.arduino15` instead of `~/Library/Arduino15`, and on Windows with `%LOCALAPPDATA%\Arduino15`.
 
 4. Copy `FIRMWARE.BIN` to the top folder of the card, insert it and press reset.
 
-It is not enough to rename the `.hex` file. It contains the program as text, but the bootloader needs the program itself. The tool `avr-objcopy` is part of the Arduino IDE.
+It is not enough to rename the `.hex` file. It contains the program as text, but the bootloader needs the program itself.
 
 You can put your own games on a card in the same way. Any Arduino program for the ATmega328P works, as long as it is not larger than 28 KB. The two games here have about 16 KB each.
 
